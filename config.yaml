@@ -1,0 +1,56 @@
+log_level: INFO
+
+input_videos_dir: input/videos
+input_music_path: input/music/music.mp3
+music_download_dir: downloads/music
+output_dir: output
+debug_dir: debug
+
+audio:
+  sample_rate: 22050
+  hop_length: 512
+  trim_start_sec: 0.0
+  trim_end_sec:
+  min_suggested_end_sec: 24.0
+
+video:
+  segment_seconds: 1.0
+  analysis_stride_seconds: 0.5
+  sample_fps: 4.0
+  max_segments_per_video: 600
+  enable_face_detection: false
+  enable_feature_cache: true
+  reject_edge_margin_sec: 0.4
+  reject_dark_threshold: 0.10
+  reject_bright_threshold: 0.95
+  reject_blur_threshold: 0.05
+  reject_static_threshold: 0.08
+  reject_low_contrast_threshold: 0.10
+  reject_shake_threshold: 0.20
+  reject_transition_threshold: 0.25
+  reject_black_ratio_threshold: 0.35
+  reject_white_ratio_threshold: 0.25
+
+scoring_weights:
+  motion: 0.35
+  face: 0.25
+  brightness: 0.15
+  sharpness: 0.15
+  stability: 0.10
+
+editor:
+  target_duration_sec: 30.0
+  min_segment_sec: 0.5
+  max_segment_sec: 3.0
+  beats_per_cut: 4
+  max_blocks_per_source: 1
+  end_hold_sec: 0.35
+  consecutive_same_source_penalty: 0.25
+  recent_window: 2
+  source_candidate_min_spacing_sec: 1.0
+
+export:
+  reencode: true
+  audio_fade_out_sec: 1.25
+  aspect_mode: horizontal
+  output_fps: 29.97

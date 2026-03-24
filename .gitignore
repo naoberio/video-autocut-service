@@ -1,0 +1,17 @@
+.DS_Store
+._*
+__pycache__/
+*.py[cod]
+
+.venv/
+node_modules/
+frontend/node_modules/
+frontend/.next/
+
+workspace/
+debug/
+downloads/
+input/
+output/
+
+*.log
